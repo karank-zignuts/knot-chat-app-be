@@ -22,7 +22,7 @@ export const registerUserController = async (req: Request, res: Response) => {
             .cookie('token', response.token, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                maxAge: 1000 * 60 * 60 * 24 * 30,
+                maxAge: 1000 * 60 * 60,
                 sameSite: 'lax',
             })
             .json({
@@ -64,7 +64,7 @@ export const loginUserContoller = async (req: Request, res: Response) => {
             .cookie('token', response.token, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                maxAge: 1000 * 60 * 60 * 24 * 30,
+                maxAge: 1000 * 60 * 60,
                 sameSite: 'none',
             })
             .json({

@@ -78,7 +78,7 @@ export const registerUser = async ({
         const token = generateToken({ payload: { id: user.id, email: user.email } });
 
         // return the user and token
-        return { user: { name: user.name, email: user.email }, token };
+        return { user: { id: user.id, name: user.name, email: user.email }, token };
     } catch (error) {
         return {
             status: 'error',
@@ -134,7 +134,7 @@ export const loginUser = async ({
         const token = generateToken({ payload: { id: user.id, email: user.email } });
 
         // return the user and token
-        return { user: { name: user.name, email: user.email }, token };
+        return { user: { id: user.id, name: user.name, email: user.email }, token };
     } catch (error) {
         return {
             status: 'error',

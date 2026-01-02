@@ -7,14 +7,16 @@ import { registerPresenceHandlers } from './presence.socket';
 export const initSocket = ({ server }: { server: http.Server }) => {
     const io = new Server(server, {
         cors: {
-            origin: true,
+            origin: 'http://localhost:3000',
             credentials: true
         }
     });
 
-    io.use(authenticateSocket)
+    // io.use(authenticateSocket)
 
     io.on('connection', socket => {
+        console.log('🔌 Socket connected:', socket.id)
+
         registerMessageHandlers({ io, socket });
         registerPresenceHandlers({ io, socket });
     });

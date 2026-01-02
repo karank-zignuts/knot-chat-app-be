@@ -1,5 +1,6 @@
 import { Server, Socket } from 'socket.io';
 import prisma from '../utils/prisma';
+import { verifyToken } from '../utils/jwt';
 
 export const registerMessageHandlers = ({
     io,
@@ -8,7 +9,10 @@ export const registerMessageHandlers = ({
     io: Server;
     socket: Socket;
 }) => {
-    const userId = socket.data.user?.id;
+    
+    const decoded = verifyToken({ token: socket?.handshake?.headers?.cookie?.split('token=')[1].split(';')[0] || '' })
+    
+    const userId = decoded?.id;   
 
     // Join the conversation room
     socket.on('join_conversation', (conversationId: string) => {
